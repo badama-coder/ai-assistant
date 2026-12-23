@@ -2,7 +2,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { ClerkProvider } from "@clerk/nextjs";
-import {auth} from "@clerk/nextjs/server";
+import { auth } from "@clerk/nextjs/server";
 import { AppHeader, SignInWelcome } from "./_components";
 import { WorkspaceProvider } from "./_components/workspace/WorkspaceProvider";
 
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const RootLayout = async ({ children }: { children: ReactNode }) => {
-  const {userId} = await auth();
+  const { userId } = await auth();
 
   return (
     <html lang="en">
@@ -21,14 +21,15 @@ const RootLayout = async ({ children }: { children: ReactNode }) => {
           {userId ? (
             <WorkspaceProvider>
               <div>
-              <AppHeader />
-              {children}
+                <AppHeader />
+                {children}
               </div>
             </WorkspaceProvider>
           ) : (
-            <div><SignInWelcome /></div>
+            <div>
+              <SignInWelcome />
+            </div>
           )}
-          
         </ClerkProvider>
       </body>
     </html>
