@@ -14,7 +14,7 @@ export const AppHeader = () => {
   const pathname = usePathname();
 
   return (
-    <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b border-white/10 bg-[#102322] px-4 sm:px-6">
+    <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b border-white/10 bg-sidebar px-4 sm:px-6">
       <Link className="flex shrink-0 items-center gap-2 font-semibold" href="/">
         <Orbit className="size-5 text-teal-300" strokeWidth={2} />
         <span className="hidden sm:inline">AI Assistant</span>
