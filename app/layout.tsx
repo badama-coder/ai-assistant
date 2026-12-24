@@ -16,11 +16,11 @@ const RootLayout = async ({ children }: { children: ReactNode }) => {
 
   return (
     <html lang="en">
-      <body className="bg-[#091414] font-sans text-zinc-100 antialiased scheme-dark">
+      <body className=" relative bg-[#091414] font-sans text-zinc-100 antialiased scheme-dark">
         <ClerkProvider>
           {userId ? (
             <WorkspaceProvider>
-              <div>
+              <div className="w-screen h-screen ">
                 <AppHeader />
                 {children}
               </div>

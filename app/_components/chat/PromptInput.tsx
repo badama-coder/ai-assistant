@@ -12,7 +12,7 @@ type PromptInputProps = {
 export const PromptInput = ({ mode }: PromptInputProps) => {
   const [prompt, setPrompt] = useState("");
   const ModeIcon = mode === "image" ? ImageIcon : MessageSquare;
-  const { send } = useWorkspaceContext();
+  const { send, pending } = useWorkspaceContext();
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     await send(prompt);
@@ -38,9 +38,9 @@ export const PromptInput = ({ mode }: PromptInputProps) => {
             <span>{mode === "image" ? "Image generation" : "Chat"} is unavailable. Drafts stay on this page.</span>
             <button
               type="submit"
-              className="ml-auto rounded-md bg-teal-500 px-4 py-2 text-sm font-medium text-white hover:bg-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2"
+              className="ml-auto flex rounded-md bg-teal-600 px-4 py-2 text-sm font-medium text-black hover:bg-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2"
             >
-              Send
+              + Generate
             </button>
           </div>
         </div>

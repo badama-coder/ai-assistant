@@ -3,9 +3,15 @@ type GenerateImage = {
     prompt: string;
 };
 
+type ChatTurn ={
+    id: string;
+    prompt: string;
+    answer: string;
+}
+
 type Workspace ={
-error: string | null;
+turns: ChatTurn[];
 image: GenerateImage | null;
 pending: boolean;
-send: (prompt: string) => Promise<void>;
+send: (prompt: string) => Promise<boolean>;
 };

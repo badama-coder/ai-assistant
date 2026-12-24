@@ -1,13 +1,13 @@
 "use client"
 
 import type { PropsWithChildren } from "react";
-import { Image as ImageIcon } from "lucide-react";
+import { Image as ImageIcon, LoaderCircle } from "lucide-react";
 import { useWorkspaceContext } from "@/app/_components/workspace/WorkspaceProvider";
 
 
 
 export const ImagePageContent = ({ children }: PropsWithChildren) => {
-const {image}=useWorkspaceContext();
+const {image , pending}=useWorkspaceContext();
 
   return (
 
@@ -27,14 +27,14 @@ const {image}=useWorkspaceContext();
           <div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-white/10 bg-white/3">
             <img src={image.url} alt={image.prompt} className="h-full w-full object-cover" />
           </div>
-        ) : (
+        ) : ( 
         <div className="grid min-h-80 place-items-center rounded-3xl border border-white/10 bg-white/3 p-4 sm:min-h-112">
           <div className="max-w-sm space-y-3 text-center">
             <div className="mx-auto grid size-12 place-items-center rounded-2xl border border-teal-300/20 bg-teal-300/10">
-              <ImageIcon className="text-teal-300" size={22} />
+               {pending? <LoaderCircle className="text-teal-300" /> : <ImageIcon className="text-teal-300" size={22} />}
             </div>
-            <p className="font-medium text-zinc-200">No image available</p>
-            <p className="text-sm leading-6 text-zinc-500">Image generation is currently unavailable.</p>
+            <p className="font-medium text-zinc-200">{pending? "Creating your image…" : "No image available"}</p>
+            <p className="text-sm leading-6 text-zinc-500">{pending ? " ": "Image generation is currently unavailable."}</p>
           </div>
         </div>)}
       </section>
