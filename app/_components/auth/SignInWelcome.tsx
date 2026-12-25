@@ -11,9 +11,13 @@ export const SignInWelcome = () => (
       <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">Welcome to AI Assistant</h1>
       <p className="mt-4 leading-7 text-zinc-300">Sign in to chat with your AI assistant and create images.</p>
 
-      <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-        <SignInButton/>
-        <SignUpButton/>
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-4 font-semibold">
+        <div className="bg-[#99F6E4] py-3 px-6 rounded-xl text-[#042F2E] hover:bg-white">
+          <SignInButton />
+        </div>
+        <div className=" py-3 px-6 rounded-xl text-[#99F6E4] hover:bg-[#134E4A80]">
+          <SignUpButton />
+        </div>
       </div>
     </section>
   </main>
