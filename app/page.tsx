@@ -8,11 +8,11 @@ const Page = () => {
 
   if (turns.length || pending) {
     return (
-      <main className="flex h-screen min-w-0 flex-1 flex-col items-center overflow-y-auto bg-[#091414]">
-        <div className="flex-1 flex justify-center ">
+      <main className="flex h-full min-h-0 min-w-0 flex-1 flex-col items-center justify-between  bg-[#091414]">
+        <div className="flex-1 flex justify-center min-h-0 overflow-y-auto ">
           <Thread pending={pending} turns={turns} />
         </div>
-        <div className="w-3xl h-fit absolute bottom-3">
+        <div className="w-3xl h-fit my-5">
           <PromptInput mode="chat" />
         </div>
       </main>
